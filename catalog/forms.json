@@ -1,0 +1,41 @@
+[
+  {
+    "name": "rows",
+    "version": "1.0.0",
+    "type": "Recipe",
+    "map": {
+      "items": "Recipe",
+      "label": "name",
+      "columns": [
+        "servings"
+      ]
+    },
+    "fields": {
+      "name": "text",
+      "servings": "number"
+    }
+  },
+  {
+    "name": "single-record",
+    "version": "1.2.0",
+    "type": "Recipe",
+    "map": {
+      "item": "Recipe",
+      "label": "name",
+      "fields": [
+        "servings",
+        "ingredient",
+        "steps"
+      ],
+      "actions": [
+        "recipe.scale"
+      ]
+    },
+    "fields": {
+      "name": "text",
+      "servings": "number",
+      "ingredient": "text",
+      "steps": "reference"
+    }
+  }
+]

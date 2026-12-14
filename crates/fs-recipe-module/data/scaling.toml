@@ -1,0 +1,8 @@
+# The rounding rule of a scaled recipe (data, replaceable by a settings profile).
+# A scaled amount is kept exact when the result is a terminating decimal (4 -> 6 servings: 250 g becomes 375 g, 1.5 cup stays 2.25 cup).
+# Only a result that never terminates (1/3 cup) is cut: to `places` decimal places with `rounding`.
+places = 2
+rounding = "half-even"
+# Dimensions whose amounts are counts of things: they round to whole numbers with `whole_rounding` (a recipe never needs 2.4 eggs).
+whole_dimensions = ["number"]
+whole_rounding = "half-up"

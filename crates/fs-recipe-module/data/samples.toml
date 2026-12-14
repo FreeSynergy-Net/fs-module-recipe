@@ -1,0 +1,204 @@
+# Sample recipes (import data, TOML). English with German variants; every amount is a measure with a UCUM unit.
+# The steps of a recipe are documents of the document module, held by reference (`steps`); their text is listed under [[steps]] so a
+# loader can create the documents. Licence of the samples: written for FreeSynergy, CC0 1.0 (public domain dedication).
+
+[[recipe]]
+id = "recipe-pancakes"
+name = { en = "Pancakes", de = "Pfannkuchen" }
+servings = 4
+steps = "steps-pancakes"
+lines = [
+  { name = { en = "Flour", de = "Mehl" }, amount = "250 ucum:g" },
+  { name = { en = "Milk", de = "Milch" }, amount = "500 ucum:mL" },
+  { name = { en = "Egg", de = "Ei" }, amount = "2 ucum:{piece}" },
+  { name = { en = "Sugar", de = "Zucker" }, amount = "1 ucum:[tbs_us]" },
+  { name = { en = "Salt", de = "Salz" }, amount = "0.25 ucum:[tsp_us]" },
+]
+
+[[steps]]
+id = "steps-pancakes"
+text = """
+Whisk the flour, milk, eggs, sugar and salt into a smooth batter. Rest it for ten minutes.
+
+Bake thin pancakes in a hot, lightly oiled pan, about two minutes on each side.
+"""
+
+[[recipe]]
+id = "recipe-tomato-soup"
+name = { en = "Tomato soup", de = "Tomatensuppe" }
+servings = 4
+steps = "steps-tomato-soup"
+lines = [
+  { name = { en = "Tomatoes", de = "Tomaten" }, amount = "800 ucum:g" },
+  { name = { en = "Onion", de = "Zwiebel" }, amount = "1 ucum:{piece}" },
+  { name = { en = "Vegetable stock", de = "Gemuesebruehe" }, amount = "500 ucum:mL" },
+  { name = { en = "Olive oil", de = "Olivenoel" }, amount = "2 ucum:[tbs_us]" },
+  { name = { en = "Salt", de = "Salz" }, amount = "1 ucum:[tsp_us]" },
+]
+
+[[steps]]
+id = "steps-tomato-soup"
+text = """
+Soften the chopped onion in the oil. Add the tomatoes and the stock.
+
+Simmer for twenty minutes, blend until smooth and season with salt.
+"""
+
+[[recipe]]
+id = "recipe-bread"
+name = { en = "Simple bread", de = "Einfaches Brot" }
+servings = 8
+steps = "steps-bread"
+lines = [
+  { name = { en = "Wheat flour", de = "Weizenmehl" }, amount = "500 ucum:g" },
+  { name = { en = "Water", de = "Wasser" }, amount = "350 ucum:mL" },
+  { name = { en = "Dry yeast", de = "Trockenhefe" }, amount = "1 ucum:[tsp_us]" },
+  { name = { en = "Salt", de = "Salz" }, amount = "2 ucum:[tsp_us]" },
+]
+
+[[steps]]
+id = "steps-bread"
+text = """
+Mix the flour, water, yeast and salt. Knead for ten minutes.
+
+Let the dough rise for one hour, shape it and bake for 35 minutes at 220 degrees Celsius.
+"""
+
+[[recipe]]
+id = "recipe-aglio-olio"
+name = { en = "Spaghetti aglio e olio", de = "Spaghetti mit Knoblauch und Oel" }
+servings = 2
+steps = "steps-aglio-olio"
+lines = [
+  { name = { en = "Spaghetti", de = "Spaghetti" }, amount = "200 ucum:g" },
+  { name = { en = "Garlic", de = "Knoblauch" }, amount = "3 ucum:{piece}" },
+  { name = { en = "Olive oil", de = "Olivenoel" }, amount = "4 ucum:[tbs_us]" },
+  { name = { en = "Chilli flakes", de = "Chiliflocken" }, amount = "0.5 ucum:[tsp_us]" },
+]
+
+[[steps]]
+id = "steps-aglio-olio"
+text = """
+Cook the spaghetti in salted water.
+
+Warm the sliced garlic and the chilli in the oil. Toss the drained spaghetti in the pan and serve at once.
+"""
+
+[[recipe]]
+id = "recipe-omelette"
+name = { en = "Cheese omelette", de = "Kaeseomelett" }
+servings = 1
+steps = "steps-omelette"
+lines = [
+  { name = { en = "Egg", de = "Ei" }, amount = "3 ucum:{piece}" },
+  { name = { en = "Grated cheese", de = "Geriebener Kaese" }, amount = "40 ucum:g" },
+  { name = { en = "Butter", de = "Butter" }, amount = "10 ucum:g" },
+]
+
+[[steps]]
+id = "steps-omelette"
+text = """
+Beat the eggs. Melt the butter in a pan and pour in the eggs.
+
+When the edge is set, add the cheese, fold the omelette and serve.
+"""
+
+[[recipe]]
+id = "recipe-guacamole"
+name = { en = "Guacamole", de = "Guacamole" }
+servings = 4
+steps = "steps-guacamole"
+lines = [
+  { name = { en = "Avocado", de = "Avocado" }, amount = "3 ucum:{piece}" },
+  { name = { en = "Lime juice", de = "Limettensaft" }, amount = "2 ucum:[tbs_us]" },
+  { name = { en = "Tomato", de = "Tomate" }, amount = "1 ucum:{piece}" },
+  { name = { en = "Salt", de = "Salz" }, amount = "0.5 ucum:[tsp_us]" },
+]
+
+[[steps]]
+id = "steps-guacamole"
+text = """
+Mash the avocados with the lime juice. Stir in the diced tomato and the salt.
+
+Serve the same day.
+"""
+
+[[recipe]]
+id = "recipe-rice-pudding"
+name = { en = "Rice pudding", de = "Milchreis" }
+servings = 6
+steps = "steps-rice-pudding"
+lines = [
+  { name = { en = "Pudding rice", de = "Milchreis" }, amount = "1 ucum:[cup_us]" },
+  { name = { en = "Milk", de = "Milch" }, amount = "1 ucum:L" },
+  { name = { en = "Sugar", de = "Zucker" }, amount = "3 ucum:[tbs_us]" },
+]
+
+[[steps]]
+id = "steps-rice-pudding"
+text = """
+Bring the milk to the boil. Add the rice and the sugar.
+
+Simmer on low heat for 35 minutes, stirring often.
+"""
+
+[[recipe]]
+id = "recipe-vinaigrette"
+name = { en = "Vinaigrette", de = "Vinaigrette" }
+servings = 4
+steps = "steps-vinaigrette"
+lines = [
+  { name = { en = "Olive oil", de = "Olivenoel" }, amount = "6 ucum:[tbs_us]" },
+  { name = { en = "Vinegar", de = "Essig" }, amount = "2 ucum:[tbs_us]" },
+  { name = { en = "Mustard", de = "Senf" }, amount = "1 ucum:[tsp_us]" },
+  { name = { en = "Salt", de = "Salz" }, amount = "0.25 ucum:[tsp_us]" },
+]
+
+[[steps]]
+id = "steps-vinaigrette"
+text = """
+Stir the mustard, vinegar and salt. Whisk in the oil in a thin stream.
+
+Keep it in a jar for up to a week.
+"""
+
+[[recipe]]
+id = "recipe-oat-cookies"
+name = { en = "Oat cookies", de = "Haferkekse" }
+servings = 12
+steps = "steps-oat-cookies"
+lines = [
+  { name = { en = "Rolled oats", de = "Haferflocken" }, amount = "200 ucum:g" },
+  { name = { en = "Flour", de = "Mehl" }, amount = "100 ucum:g" },
+  { name = { en = "Butter", de = "Butter" }, amount = "150 ucum:g" },
+  { name = { en = "Sugar", de = "Zucker" }, amount = "100 ucum:g" },
+  { name = { en = "Egg", de = "Ei" }, amount = "1 ucum:{piece}" },
+]
+
+[[steps]]
+id = "steps-oat-cookies"
+text = """
+Cream the butter and the sugar. Stir in the egg, the oats and the flour.
+
+Place spoonfuls on a tray and bake for 12 minutes at 180 degrees Celsius.
+"""
+
+[[recipe]]
+id = "recipe-lentil-soup"
+name = { en = "Lentil soup", de = "Linsensuppe" }
+servings = 6
+steps = "steps-lentil-soup"
+lines = [
+  { name = { en = "Red lentils", de = "Rote Linsen" }, amount = "300 ucum:g" },
+  { name = { en = "Carrot", de = "Moehre" }, amount = "2 ucum:{piece}" },
+  { name = { en = "Water", de = "Wasser" }, amount = "1.5 ucum:L" },
+  { name = { en = "Salt", de = "Salz" }, amount = "1.5 ucum:[tsp_us]" },
+]
+
+[[steps]]
+id = "steps-lentil-soup"
+text = """
+Cook the lentils and the diced carrots in the water for 25 minutes.
+
+Season with salt and serve with bread.
+"""

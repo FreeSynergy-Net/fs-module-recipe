@@ -4,7 +4,12 @@ The recipe module: a recipe is a kind of the ValueFlows Recipe, with ingredient 
 
 ## Status
 
-Nothing is built yet. This repo holds the idea and its open items (see CHECKLIST.md). Allergens, vegan and gluten-free are not part of the first version.
+First slice R1: the kind `Recipe` (a `CreativeWork`), ingredient lines as exact quantities (UCUM units from the table of fs-kernel-types), exact scaling to other servings with one rounding rule that is data, the port `Recipes` with a memory store and its conformance kit, ten sample recipes as TOML data, and the service `fs-recipe-service` (forms `rows@1.0.0` and `single-record@1.2.0`; commands `recipe.list`, `recipe.get`, `recipe.scale`). Working version, only lightly tested, may change. Open items: CHECKLIST.md. Allergens, vegan and gluten-free are not part of the first version.
+
+| crate | what |
+|---|---|
+| `fs-recipe-module` | kind, values, scaling, port, memory store, samples (`data/`), conformance kit |
+| `fs-recipe-service` | `ModuleCore` adapter, forms, catalog, texts, composition root |
 
 ## Part of FreeSynergy
 

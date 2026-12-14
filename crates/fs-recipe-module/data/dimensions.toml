@@ -1,0 +1,22 @@
+# The dimensions a recipe counts in, as data: a dimension is the UCUM property, its scale, how a converted value is rounded and
+# the UCUM units allowed in it. The exact factors come from the UCUM table (octofhir-ucum behind fs-kernel-types), never from this file.
+# A new dimension or unit is a new entry here, no code.
+
+[[dimension]]
+name = "mass"
+scale = "linear"
+rounding = "half-even"
+units = ["g", "kg", "[oz_av]", "[lb_av]"]
+
+[[dimension]]
+name = "volume"
+scale = "linear"
+rounding = "half-even"
+units = ["mL", "L", "[tsp_us]", "[tbs_us]", "[cup_us]"]
+
+# Counts of things: `{piece}` is a count; annotated counts are equal only with the same annotation.
+[[dimension]]
+name = "number"
+scale = "linear"
+rounding = "half-up"
+units = ["{piece}"]

@@ -1,0 +1,18 @@
+# Worte des Rezept-Moduls (Unicode MessageFormat 2). Ein Eintrag je Beschriftung von catalog/commands.json.
+# Quelle der Wahrheit; `fs-release pack-texts` packt sie.
+recipe = Rezept
+recipe.name = Name
+recipe.servings = Portionen
+recipe.ingredient = Zutat
+recipe.steps = Zubereitung
+recipe.cmd.list = Rezepte auflisten
+recipe.cmd.get = Rezept oeffnen
+recipe.cmd.scale = Portionen umrechnen
+recipe.param.id = Rezept
+recipe.param.cursor = Naechste Seite
+recipe.param.limit = Wie viele
+recipe.param.servings = Portionen
+recipe.hint.id = Die Id des Rezepts
+recipe.hint.cursor = Der Cursor, den die Seite davor gab
+recipe.hint.limit = Hoechstens so viele Rezepte auf der Seite
+recipe.hint.servings = Fuer wie viele Personen; eine ganze Zahl ueber null

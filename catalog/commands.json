@@ -1,0 +1,119 @@
+{
+  "module": "recipe",
+  "version": "0.0.1",
+  "contract": "recipe",
+  "contract_version": "0.1.0",
+  "scope": "own-contract",
+  "form_source_level": 1,
+  "requires": [
+    {
+      "module": "person",
+      "required": true,
+      "at_least": "0.7.0"
+    }
+  ],
+  "commands": [
+    {
+      "capability": "recipe.list",
+      "object": "Recipe",
+      "activity": "Read",
+      "call": "FormSource.invoke",
+      "label": "recipe.cmd.list",
+      "access": "read",
+      "params": [
+        {
+          "path": "cursor",
+          "type": "text",
+          "label": "recipe.param.cursor",
+          "hint": "recipe.hint.cursor",
+          "order": 1
+        },
+        {
+          "path": "limit",
+          "type": "number",
+          "label": "recipe.param.limit",
+          "hint": "recipe.hint.limit",
+          "order": 2,
+          "min": 1,
+          "max": 500
+        }
+      ],
+      "help": {
+        "topic": "recipe-list",
+        "text": {
+          "en": "List recipes, one page at a time, in the order they are kept. Optional: cursor (the next page) and limit. The answer is recipe-list:<n> for the recipes of the page, with :more when another page follows, and the cursor in the record. The recipes themselves are the rows of the form rows.",
+          "de": "Listet Rezepte seitenweise auf, in der Reihenfolge, in der sie gehalten werden. Wahlweise: cursor (naechste Seite) und limit. Die Antwort ist recipe-list:<n> fuer die Rezepte der Seite, mit :more, wenn eine weitere Seite folgt, und dem Cursor im Datensatz. Die Rezepte selbst sind die Zeilen der Form rows."
+        }
+      }
+    },
+    {
+      "capability": "recipe.get",
+      "object": "Recipe",
+      "activity": "Read",
+      "call": "FormSource.invoke",
+      "label": "recipe.cmd.get",
+      "access": "read",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "recipe.param.id",
+          "hint": "recipe.hint.id",
+          "order": 1
+        }
+      ],
+      "help": {
+        "topic": "recipe-get",
+        "text": {
+          "en": "Look up one recipe by its id. The answer is its record and the word recipe-found; the whole recipe is the form single-record with the id as scope. An unknown id is refused with unknown-record.",
+          "de": "Sucht ein Rezept ueber seine Id. Die Antwort ist sein Datensatz und das Wort recipe-found; das ganze Rezept ist die Form single-record mit der Id als Bereich. Eine unbekannte Id wird mit unknown-record abgelehnt."
+        }
+      }
+    },
+    {
+      "capability": "recipe.scale",
+      "object": "Recipe",
+      "activity": "Read",
+      "call": "FormSource.invoke",
+      "label": "recipe.cmd.scale",
+      "access": "read",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "recipe.param.id",
+          "hint": "recipe.hint.id",
+          "order": 1
+        },
+        {
+          "path": "servings",
+          "type": "number",
+          "label": "recipe.param.servings",
+          "hint": "recipe.hint.servings",
+          "order": 2,
+          "required": true,
+          "min": 1
+        }
+      ],
+      "help": {
+        "topic": "recipe-scale",
+        "text": {
+          "en": "Show a recipe for another number of servings: every amount is scaled exactly and keeps its unit. An amount that does not end (a third of a cup) is cut once by the rule of the module and marked with ~. Servings must be a whole number above zero. The answer is the word recipe-scaled and the record <id>@<servings>, which the form single-record opens as its scope. Nothing is changed.",
+          "de": "Zeigt ein Rezept fuer eine andere Anzahl Portionen: jede Menge wird exakt umgerechnet und behaelt ihre Einheit. Eine Menge, die nicht endet (ein Drittel Tasse), wird einmal nach der Regel des Moduls gekuerzt und mit ~ markiert. Portionen muessen eine ganze Zahl ueber null sein. Die Antwort ist das Wort recipe-scaled und der Datensatz <id>@<portionen>, den die Form single-record als Bereich oeffnet. Es wird nichts geaendert."
+        }
+      }
+    }
+  ]
+}

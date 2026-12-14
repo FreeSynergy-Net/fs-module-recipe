@@ -1,0 +1,36 @@
+[package]
+name = "fs-recipe-module"
+description = "The recipe module: the kind Recipe (a CreativeWork) with ingredient lines as exact quantities, scaling to other servings, the port Recipes and a memory store with sample recipes"
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+include = ["src/**", "data/**", "tests/**"]
+
+[lib]
+name = "fs_recipe_module"
+
+[features]
+# The rows every store of the port must pass (`kit::run`), for the crates that implement `Recipes`.
+conformance = []
+
+[dependencies]
+async-trait = "0.1"
+# `ucum`: the exact UCUM unit factors (octofhir-ucum behind `UcumTable`); no own unit list.
+fs-kernel-types = { version = "0.1.11", registry = "freesynergy", features = ["ucum"] }
+serde = { version = "1", features = ["derive"] }
+# Import data (sample recipes, dimensions, the scaling rule) is TOML (CLAUDE.md section 8).
+toml = "0.8"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "macros"] }
+
+[[test]]
+name = "store"
+required-features = ["conformance"]
