@@ -1,12 +1,12 @@
 //! The kind `Recipe` as a description of fs-kernel-types.
 //!
 //! Pattern: Builder (a `KindSheet` resolved against the published base kinds) - `Recipe` extends `CreativeWork` (so it has its name,
-//! description, language and licence) and adds only what a recipe is: its servings and the reference to its steps. The ingredient lines
+//! description, language and licence) and adds only what a recipe is: its yield (`recipeYield`, a quantity of `{serving}`) and the reference to its instructions (`recipeInstructions`). The ingredient lines
 //! are parts of the recipe, not fields of the kind (they are quantities with a dimension, kept by the recipe).
 
 use fs_kernel_types::{
-    BaseKinds, BasicType, CheckedName as _, DescriptionProblem, FieldDescription, KindName,
-    KindSheet, TypeDescription, TypeRegistry,
+    BaseKinds, BasicType, CheckedName as _, DescriptionProblem, DimensionName, FieldDescription,
+    KindName, KindSheet, TypeDescription, TypeRegistry,
 };
 
 /// The standard the kind is mapped to (schema.org `Recipe`; the `ValueFlows` Recipe is the economic side, a card).
@@ -36,14 +36,21 @@ impl RecipeKind {
     ///
     /// # Errors
     /// What the description refuses (never for this sheet).
+    ///
+    /// # Panics
+    /// Never: `number` is a valid dimension name.
     pub fn sheet() -> Result<KindSheet, DescriptionProblem> {
         let own = TypeDescription::new("Recipe", "recipe", RECIPE_STANDARD, "recipe")
             .field(
-                FieldDescription::new("recipeYield", BasicType::Whole)
+                FieldDescription::new("recipeYield", BasicType::Measure)
                     .required()
-                    .label("recipe.servings"),
+                    .dimension(DimensionName::parse("number").expect("a dimension name"))
+                    .label("recipe.recipe-yield"),
             )
-            .field(FieldDescription::new("steps", BasicType::Reference).label("recipe.steps"));
+            .field(
+                FieldDescription::new("recipeInstructions", BasicType::Reference)
+                    .label("recipe.recipe-instructions"),
+            );
         Ok(KindSheet::new(own)?.extends(Self::parent()))
     }
 

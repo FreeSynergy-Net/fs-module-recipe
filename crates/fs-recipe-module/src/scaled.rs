@@ -3,9 +3,9 @@
 //! Pattern: Value Object - what scaling hands out: the lines with their new amounts (units as entered) and whether a line was cut,
 //! so a rounded amount is never shown as if it were exact.
 
-use fs_kernel_types::{Line, Measure, Reference};
+use fs_kernel_types::{Line, Measure, Prose, Reference};
 
-use crate::{RecipeId, RecipeName, Servings, StepsRef};
+use crate::{InstructionsRef, RecipeId, RecipeName, Servings};
 
 /// One line of a scaled recipe.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -54,10 +54,11 @@ impl ScaledLine {
 pub struct ScaledRecipe {
     pub(crate) id: RecipeId,
     pub(crate) name: RecipeName,
+    pub(crate) description: Prose,
     pub(crate) from: Servings,
     pub(crate) servings: Servings,
     pub(crate) lines: Vec<ScaledLine>,
-    pub(crate) steps: StepsRef,
+    pub(crate) instructions: InstructionsRef,
 }
 
 impl ScaledRecipe {
@@ -71,6 +72,18 @@ impl ScaledRecipe {
     #[must_use]
     pub fn name(&self) -> &RecipeName {
         &self.name
+    }
+
+    /// What the recipe is.
+    #[must_use]
+    pub fn description(&self) -> &Prose {
+        &self.description
+    }
+
+    /// The yield it is scaled to: the servings in the unit `{serving}` (`recipeYield`).
+    #[must_use]
+    pub fn recipe_yield(&self) -> Measure {
+        self.servings.as_yield()
     }
 
     /// The servings the recipe was written for.
@@ -91,9 +104,9 @@ impl ScaledRecipe {
         &self.lines
     }
 
-    /// The steps (the document holds them; the steps do not change with the servings).
+    /// The instructions (the document holds them; the instructions do not change with the servings).
     #[must_use]
-    pub fn steps(&self) -> &StepsRef {
-        &self.steps
+    pub fn instructions(&self) -> &InstructionsRef {
+        &self.instructions
     }
 }

@@ -9,13 +9,17 @@ These are the open items for this repo.
 
 ## Open after slice R1
 
+- [ ] Interfaces key `recipe` and its catalog entry (review N3; not this repo's change, a row in fs-kernel-interfaces / the catalog).
+- [ ] Program side (fs-recipes): drop its own `sample/recipes.toml` and point to the fixed source id `recipe.sample` (the module's `data/samples.toml`, CC0); bind the forms 1:1 on the schema.org names `name`, `description`, `recipeYield`, `recipeIngredient`, `recipeInstructions`.
+- [ ] MSRV: the job `.github/workflows/msrv.yml` must run green on 1.89 (octofhir-ucum declares no rust-version); not proven locally (no 1.89 toolchain on the machine).
+- [ ] `recipeIngredient` is served per line as text (`250 g Flour`); the kind declares `recipeYield` and `recipeInstructions` only, the ingredient lines are parts of the recipe (an `IngredientLine` kind with name, product and quantity is the next step with TP-2).
 - [ ] `recipe.create` and `recipe.edit` (with the expected revision, as in fs-module-document): the first slice lists, opens and scales only.
 - [ ] Store over fs-objects (crate `fs-recipe-store`, a second implementation of the port `Recipes`, run by the conformance kit); the service runs on the memory store seeded with the samples until then.
 - [ ] Ingredient lines refer to a `Product` / `ProductGroup` of the resource module (the field exists, the samples use plain names); waits for TP-2 (resource module).
 - [ ] The kind `Recipe` also extends the ValueFlows Recipe kind (two parents, diamond rule); `ingredient lines` as RecipeFlow inputs.
-- [ ] Seed the steps of the sample recipes as documents of the document module (`Samples::steps` holds their text and the references the recipes hold); the recipe page then shows the steps text.
+- [ ] Seed the steps of the sample recipes as documents of the document module (`Samples::instructions` holds their text and the references the recipes hold); the recipe page then shows the steps text.
 - [ ] Unit symbols as text objects (UN D7): the recipe page shows the UCUM code (`[tbs_us]`) until then; reader's language chain from the connection instead of the fixed `en`.
-- [ ] Servings as a `Quantity` with a `{serving}` count and the yield of the recipe as a quantity (cut TP-3); `Servings` is a non-zero count now, which is enough for exact scaling.
+- [ ] The scaled yield is a `Measure` in `{serving}` (a `Quantity` needs its dimension, which only `Dimension::admit` holds); make `Recipe::scaled` hand a `Quantity` when the port carries the `Units`.
 - [ ] Quantity of a line in the unit the reader prefers (preferred units from the settings profile), converted exactly with `Quantity::convert`.
 - [ ] Times (`duration`) and nutrition (USDA FoodData Central as a connection, cut standards survey); allergens stay out of the first version (EU list as data, cut D8).
 - [ ] Import and export: schema.org Recipe (`fs-format-schemaorg`) and Cooklang (`fs-format-cooklang` over the `cooklang` crate).

@@ -1,13 +1,17 @@
+# The fixed source id of this set: the programs point to it, they ship no copy of their own.
+source = "recipe.sample"
+
 # Sample recipes (import data, TOML). English with German variants; every amount is a measure with a UCUM unit.
-# The steps of a recipe are documents of the document module, held by reference (`steps`); their text is listed under [[steps]] so a
+# The steps of a recipe are documents of the document module, held by reference (`recipeInstructions`); their text is listed under [[instructions]] so a
 # loader can create the documents. Licence of the samples: written for FreeSynergy, CC0 1.0 (public domain dedication).
 
 [[recipe]]
 id = "recipe-pancakes"
 name = { en = "Pancakes", de = "Pfannkuchen" }
-servings = 4
-steps = "steps-pancakes"
-lines = [
+description = { en = "Thin, soft pancakes from a simple batter.", de = "Duenne, weiche Pfannkuchen aus einem einfachen Teig." }
+recipeYield = "4 ucum:{serving}"
+recipeInstructions = "instructions-pancakes"
+recipeIngredient = [
   { name = { en = "Flour", de = "Mehl" }, amount = "250 ucum:g" },
   { name = { en = "Milk", de = "Milch" }, amount = "500 ucum:mL" },
   { name = { en = "Egg", de = "Ei" }, amount = "2 ucum:{piece}" },
@@ -15,8 +19,8 @@ lines = [
   { name = { en = "Salt", de = "Salz" }, amount = "0.25 ucum:[tsp_us]" },
 ]
 
-[[steps]]
-id = "steps-pancakes"
+[[instructions]]
+id = "instructions-pancakes"
 text = """
 Whisk the flour, milk, eggs, sugar and salt into a smooth batter. Rest it for ten minutes.
 
@@ -26,9 +30,10 @@ Bake thin pancakes in a hot, lightly oiled pan, about two minutes on each side.
 [[recipe]]
 id = "recipe-tomato-soup"
 name = { en = "Tomato soup", de = "Tomatensuppe" }
-servings = 4
-steps = "steps-tomato-soup"
-lines = [
+description = { en = "A smooth soup from fresh tomatoes.", de = "Eine cremige Suppe aus frischen Tomaten." }
+recipeYield = "4 ucum:{serving}"
+recipeInstructions = "instructions-tomato-soup"
+recipeIngredient = [
   { name = { en = "Tomatoes", de = "Tomaten" }, amount = "800 ucum:g" },
   { name = { en = "Onion", de = "Zwiebel" }, amount = "1 ucum:{piece}" },
   { name = { en = "Vegetable stock", de = "Gemuesebruehe" }, amount = "500 ucum:mL" },
@@ -36,8 +41,8 @@ lines = [
   { name = { en = "Salt", de = "Salz" }, amount = "1 ucum:[tsp_us]" },
 ]
 
-[[steps]]
-id = "steps-tomato-soup"
+[[instructions]]
+id = "instructions-tomato-soup"
 text = """
 Soften the chopped onion in the oil. Add the tomatoes and the stock.
 
@@ -47,17 +52,18 @@ Simmer for twenty minutes, blend until smooth and season with salt.
 [[recipe]]
 id = "recipe-bread"
 name = { en = "Simple bread", de = "Einfaches Brot" }
-servings = 8
-steps = "steps-bread"
-lines = [
+description = { en = "A plain yeast bread with a crisp crust.", de = "Ein schlichtes Hefebrot mit knuspriger Kruste." }
+recipeYield = "8 ucum:{serving}"
+recipeInstructions = "instructions-bread"
+recipeIngredient = [
   { name = { en = "Wheat flour", de = "Weizenmehl" }, amount = "500 ucum:g" },
   { name = { en = "Water", de = "Wasser" }, amount = "350 ucum:mL" },
   { name = { en = "Dry yeast", de = "Trockenhefe" }, amount = "1 ucum:[tsp_us]" },
   { name = { en = "Salt", de = "Salz" }, amount = "2 ucum:[tsp_us]" },
 ]
 
-[[steps]]
-id = "steps-bread"
+[[instructions]]
+id = "instructions-bread"
 text = """
 Mix the flour, water, yeast and salt. Knead for ten minutes.
 
@@ -67,17 +73,18 @@ Let the dough rise for one hour, shape it and bake for 35 minutes at 220 degrees
 [[recipe]]
 id = "recipe-aglio-olio"
 name = { en = "Spaghetti aglio e olio", de = "Spaghetti mit Knoblauch und Oel" }
-servings = 2
-steps = "steps-aglio-olio"
-lines = [
+description = { en = "Spaghetti with garlic, chilli and olive oil.", de = "Spaghetti mit Knoblauch, Chili und Olivenoel." }
+recipeYield = "2 ucum:{serving}"
+recipeInstructions = "instructions-aglio-olio"
+recipeIngredient = [
   { name = { en = "Spaghetti", de = "Spaghetti" }, amount = "200 ucum:g" },
   { name = { en = "Garlic", de = "Knoblauch" }, amount = "3 ucum:{piece}" },
   { name = { en = "Olive oil", de = "Olivenoel" }, amount = "4 ucum:[tbs_us]" },
   { name = { en = "Chilli flakes", de = "Chiliflocken" }, amount = "0.5 ucum:[tsp_us]" },
 ]
 
-[[steps]]
-id = "steps-aglio-olio"
+[[instructions]]
+id = "instructions-aglio-olio"
 text = """
 Cook the spaghetti in salted water.
 
@@ -87,16 +94,17 @@ Warm the sliced garlic and the chilli in the oil. Toss the drained spaghetti in 
 [[recipe]]
 id = "recipe-omelette"
 name = { en = "Cheese omelette", de = "Kaeseomelett" }
-servings = 1
-steps = "steps-omelette"
-lines = [
+description = { en = "A quick omelette with melted cheese.", de = "Ein schnelles Omelett mit geschmolzenem Kaese." }
+recipeYield = "1 ucum:{serving}"
+recipeInstructions = "instructions-omelette"
+recipeIngredient = [
   { name = { en = "Egg", de = "Ei" }, amount = "3 ucum:{piece}" },
   { name = { en = "Grated cheese", de = "Geriebener Kaese" }, amount = "40 ucum:g" },
   { name = { en = "Butter", de = "Butter" }, amount = "10 ucum:g" },
 ]
 
-[[steps]]
-id = "steps-omelette"
+[[instructions]]
+id = "instructions-omelette"
 text = """
 Beat the eggs. Melt the butter in a pan and pour in the eggs.
 
@@ -106,17 +114,18 @@ When the edge is set, add the cheese, fold the omelette and serve.
 [[recipe]]
 id = "recipe-guacamole"
 name = { en = "Guacamole", de = "Guacamole" }
-servings = 4
-steps = "steps-guacamole"
-lines = [
+description = { en = "A fresh avocado dip with lime.", de = "Ein frischer Avocado-Dip mit Limette." }
+recipeYield = "4 ucum:{serving}"
+recipeInstructions = "instructions-guacamole"
+recipeIngredient = [
   { name = { en = "Avocado", de = "Avocado" }, amount = "3 ucum:{piece}" },
   { name = { en = "Lime juice", de = "Limettensaft" }, amount = "2 ucum:[tbs_us]" },
   { name = { en = "Tomato", de = "Tomate" }, amount = "1 ucum:{piece}" },
   { name = { en = "Salt", de = "Salz" }, amount = "0.5 ucum:[tsp_us]" },
 ]
 
-[[steps]]
-id = "steps-guacamole"
+[[instructions]]
+id = "instructions-guacamole"
 text = """
 Mash the avocados with the lime juice. Stir in the diced tomato and the salt.
 
@@ -126,16 +135,17 @@ Serve the same day.
 [[recipe]]
 id = "recipe-rice-pudding"
 name = { en = "Rice pudding", de = "Milchreis" }
-servings = 6
-steps = "steps-rice-pudding"
-lines = [
+description = { en = "Creamy rice cooked slowly in milk.", de = "Cremiger Reis, langsam in Milch gekocht." }
+recipeYield = "6 ucum:{serving}"
+recipeInstructions = "instructions-rice-pudding"
+recipeIngredient = [
   { name = { en = "Pudding rice", de = "Milchreis" }, amount = "1 ucum:[cup_us]" },
   { name = { en = "Milk", de = "Milch" }, amount = "1 ucum:L" },
   { name = { en = "Sugar", de = "Zucker" }, amount = "3 ucum:[tbs_us]" },
 ]
 
-[[steps]]
-id = "steps-rice-pudding"
+[[instructions]]
+id = "instructions-rice-pudding"
 text = """
 Bring the milk to the boil. Add the rice and the sugar.
 
@@ -145,17 +155,18 @@ Simmer on low heat for 35 minutes, stirring often.
 [[recipe]]
 id = "recipe-vinaigrette"
 name = { en = "Vinaigrette", de = "Vinaigrette" }
-servings = 4
-steps = "steps-vinaigrette"
-lines = [
+description = { en = "A sharp salad dressing that keeps for a week.", de = "Ein saures Salatdressing, das eine Woche haelt." }
+recipeYield = "4 ucum:{serving}"
+recipeInstructions = "instructions-vinaigrette"
+recipeIngredient = [
   { name = { en = "Olive oil", de = "Olivenoel" }, amount = "6 ucum:[tbs_us]" },
   { name = { en = "Vinegar", de = "Essig" }, amount = "2 ucum:[tbs_us]" },
   { name = { en = "Mustard", de = "Senf" }, amount = "1 ucum:[tsp_us]" },
   { name = { en = "Salt", de = "Salz" }, amount = "0.25 ucum:[tsp_us]" },
 ]
 
-[[steps]]
-id = "steps-vinaigrette"
+[[instructions]]
+id = "instructions-vinaigrette"
 text = """
 Stir the mustard, vinegar and salt. Whisk in the oil in a thin stream.
 
@@ -165,9 +176,10 @@ Keep it in a jar for up to a week.
 [[recipe]]
 id = "recipe-oat-cookies"
 name = { en = "Oat cookies", de = "Haferkekse" }
-servings = 12
-steps = "steps-oat-cookies"
-lines = [
+description = { en = "Crunchy cookies with rolled oats.", de = "Knusprige Kekse mit Haferflocken." }
+recipeYield = "12 ucum:{serving}"
+recipeInstructions = "instructions-oat-cookies"
+recipeIngredient = [
   { name = { en = "Rolled oats", de = "Haferflocken" }, amount = "200 ucum:g" },
   { name = { en = "Flour", de = "Mehl" }, amount = "100 ucum:g" },
   { name = { en = "Butter", de = "Butter" }, amount = "150 ucum:g" },
@@ -175,8 +187,8 @@ lines = [
   { name = { en = "Egg", de = "Ei" }, amount = "1 ucum:{piece}" },
 ]
 
-[[steps]]
-id = "steps-oat-cookies"
+[[instructions]]
+id = "instructions-oat-cookies"
 text = """
 Cream the butter and the sugar. Stir in the egg, the oats and the flour.
 
@@ -186,17 +198,18 @@ Place spoonfuls on a tray and bake for 12 minutes at 180 degrees Celsius.
 [[recipe]]
 id = "recipe-lentil-soup"
 name = { en = "Lentil soup", de = "Linsensuppe" }
-servings = 6
-steps = "steps-lentil-soup"
-lines = [
+description = { en = "A filling soup of red lentils and carrots.", de = "Eine sattmachende Suppe aus roten Linsen und Moehren." }
+recipeYield = "6 ucum:{serving}"
+recipeInstructions = "instructions-lentil-soup"
+recipeIngredient = [
   { name = { en = "Red lentils", de = "Rote Linsen" }, amount = "300 ucum:g" },
   { name = { en = "Carrot", de = "Moehre" }, amount = "2 ucum:{piece}" },
   { name = { en = "Water", de = "Wasser" }, amount = "1.5 ucum:L" },
   { name = { en = "Salt", de = "Salz" }, amount = "1.5 ucum:[tsp_us]" },
 ]
 
-[[steps]]
-id = "steps-lentil-soup"
+[[instructions]]
+id = "instructions-lentil-soup"
 text = """
 Cook the lentils and the diced carrots in the water for 25 minutes.
 

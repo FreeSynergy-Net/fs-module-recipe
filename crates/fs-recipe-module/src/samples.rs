@@ -5,13 +5,14 @@
 
 use std::collections::BTreeMap;
 
-use fs_kernel_types::{BasicValue as _, Language, Line, Measure, MultilineText, Text};
+use fs_kernel_types::{BasicValue as _, Language, Line, Measure, MultilineText, Prose, Text};
 use serde::Deserialize;
 
 use crate::words::unreadable;
-use crate::{
-    IngredientLine, Recipe, RecipeId, RecipeName, RecipeProblem, Servings, StepsRef, Units,
-};
+use crate::{IngredientLine, InstructionsRef, Recipe, RecipeId, RecipeName, RecipeProblem, Units};
+
+/// The fixed id of the sample set: the programs point to it and ship no copy of their own.
+pub const SAMPLE_SOURCE: &str = "recipe.sample";
 
 const STANDARD: &str = include_str!("../data/samples.toml");
 
@@ -19,16 +20,21 @@ type Names = BTreeMap<String, String>;
 
 #[derive(Deserialize)]
 struct Raw {
+    source: String,
     recipe: Vec<RawRecipe>,
-    steps: Vec<RawSteps>,
+    instructions: Vec<RawInstructions>,
 }
 
 #[derive(Deserialize)]
 struct RawRecipe {
     id: String,
     name: Names,
-    servings: u32,
-    steps: String,
+    description: Names,
+    #[serde(rename = "recipeYield")]
+    recipe_yield: String,
+    #[serde(rename = "recipeInstructions")]
+    instructions: String,
+    #[serde(rename = "recipeIngredient")]
     lines: Vec<RawLine>,
 }
 
@@ -40,27 +46,40 @@ struct RawLine {
 }
 
 #[derive(Deserialize)]
-struct RawSteps {
+struct RawInstructions {
     id: String,
     text: String,
 }
 
-/// The text of one steps document of the samples, for the loader that creates it in the document module.
+/// The text of one instructions document of the samples, for the loader that creates it in the document module.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct SampleSteps {
+pub struct SampleInstructions {
     /// The reference the recipe holds.
-    pub steps: StepsRef,
-    /// The steps as `CommonMark`.
+    pub instructions: InstructionsRef,
+    /// The instructions as `CommonMark`.
     pub text: MultilineText,
 }
 
-/// The sample recipes and the texts of their steps.
+/// The sample recipes and the texts of their instructions.
 #[derive(Clone, Debug)]
 pub struct Samples {
+    /// The source id of the set (`recipe.sample` for the shipped one).
+    pub source: String,
     /// The recipes, in the order of the file.
     pub recipes: Vec<Recipe>,
-    /// The steps documents the recipes refer to.
-    pub steps: Vec<SampleSteps>,
+    /// The instructions documents the recipes refer to.
+    pub instructions: Vec<SampleInstructions>,
+}
+
+fn prose_of(names: &Names) -> Result<Prose, RecipeProblem> {
+    let mut prose = Prose::default();
+    for (language, text) in names {
+        prose.set(
+            Some(Language::parse(language)?),
+            MultilineText::parse(text)?,
+        );
+    }
+    Ok(prose)
 }
 
 fn line_of(names: &Names) -> Result<Line, RecipeProblem> {
@@ -84,13 +103,14 @@ fn recipe_of(raw: &RawRecipe, units: &Units) -> Result<Recipe, RecipeProblem> {
             )
         })
         .collect::<Result<Vec<_>, _>>()?;
-    Ok(Recipe::kept(
+    Recipe::new(
         RecipeId::read(&raw.id),
         RecipeName::new(line_of(&raw.name)?)?,
-        Servings::new(raw.servings)?,
+        prose_of(&raw.description)?,
+        units.admit(Measure::parse(&raw.recipe_yield)?)?,
         lines,
-        StepsRef::read(&raw.steps)?,
-    ))
+        InstructionsRef::read(&raw.instructions)?,
+    )
 }
 
 impl Samples {
@@ -114,16 +134,20 @@ impl Samples {
             .iter()
             .map(|r| recipe_of(r, units))
             .collect::<Result<Vec<_>, _>>()?;
-        let steps = raw
-            .steps
+        let instructions = raw
+            .instructions
             .iter()
             .map(|s| {
-                Ok(SampleSteps {
-                    steps: StepsRef::read(&s.id)?,
+                Ok(SampleInstructions {
+                    instructions: InstructionsRef::read(&s.id)?,
                     text: MultilineText::parse(&s.text)?,
                 })
             })
             .collect::<Result<Vec<_>, RecipeProblem>>()?;
-        Ok(Self { recipes, steps })
+        Ok(Self {
+            source: raw.source,
+            recipes,
+            instructions,
+        })
     }
 }

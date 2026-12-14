@@ -21,7 +21,7 @@ pub enum RecipeProblem {
     /// An amount that is zero or negative.
     AmountNotPositive,
     /// A reference to the steps that is empty, too long or has blanks.
-    StepsRefBad,
+    InstructionsRefBad,
     /// The unit is in no dimension of the module (so it cannot be scaled exactly).
     UnitNotListed(UnitRef),
     /// What the quantity types refuse.
@@ -61,7 +61,7 @@ impl fmt::Display for RecipeProblem {
             Self::NameEmpty => f.write_str("the name is empty"),
             Self::ServingsNotPositive => f.write_str("servings must be a whole number above zero"),
             Self::AmountNotPositive => f.write_str("an amount must be above zero"),
-            Self::StepsRefBad => f.write_str("the reference to the steps is not valid"),
+            Self::InstructionsRefBad => f.write_str("the reference to the steps is not valid"),
             Self::UnitNotListed(unit) => {
                 write!(f, "the unit {} is in no dimension", unit.canonical())
             }

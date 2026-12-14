@@ -64,8 +64,14 @@ fn the_words_pair_up_and_cover_every_label_of_the_commands_and_the_columns() {
         }
     }
     // the fields of the forms
-    for word in ["name", "servings", "ingredient", "steps"] {
-        labels.insert(format!("recipe.{word}"));
+    for label in [
+        "recipe.name",
+        "recipe.description",
+        "recipe.recipe-yield",
+        "recipe.recipe-ingredient",
+        "recipe.recipe-instructions",
+    ] {
+        labels.insert(label.to_owned());
     }
     for (language, text) in [("en", EN), ("de", DE)] {
         let words = ids(text);

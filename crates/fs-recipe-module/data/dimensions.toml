@@ -14,9 +14,9 @@ scale = "linear"
 rounding = "half-even"
 units = ["mL", "L", "[tsp_us]", "[tbs_us]", "[cup_us]"]
 
-# Counts of things: `{piece}` is a count; annotated counts are equal only with the same annotation.
+# Counts of things: `{piece}` and `{serving}` (the unit of recipeYield) are counts; annotated counts are equal only with the same annotation.
 [[dimension]]
 name = "number"
 scale = "linear"
 rounding = "half-up"
-units = ["{piece}"]
+units = ["{piece}", "{serving}"]

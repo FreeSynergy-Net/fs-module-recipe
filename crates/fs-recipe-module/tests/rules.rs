@@ -30,17 +30,17 @@ fn servings(n: u32) -> Servings {
 /// A one-recipe sample file with one line of the given amount, for 3 servings.
 fn one_line(amount: &str) -> String {
     format!(
-        "[[recipe]]\nid = \"r\"\nname = {{ en = \"R\" }}\nservings = 3\nsteps = \"s\"\nlines = [{{ name = {{ en = \"X\" }}, amount = \"{amount}\" }}]\n\n[[steps]]\nid = \"s\"\ntext = \"Mix.\"\n"
+        "source = \"test\"\n\n[[recipe]]\nid = \"r\"\nname = {{ en = \"R\" }}\ndescription = {{ en = \"D\" }}\nrecipeYield = \"3 ucum:{{serving}}\"\nrecipeInstructions = \"s\"\nrecipeIngredient = [{{ name = {{ en = \"X\" }}, amount = \"{amount}\" }}]\n\n[[instructions]]\nid = \"s\"\ntext = \"Mix.\"\n"
     )
 }
 
 #[test]
-fn the_kind_recipe_extends_creative_work_and_adds_servings_and_steps() {
+fn the_kind_recipe_extends_creative_work_and_adds_yield_and_instructions() {
     let registry = RecipeKind::registry().unwrap();
     let kind = registry.get("Recipe").unwrap();
     kind.validate().unwrap();
     assert_eq!(kind.parents(), [KindName::creative_work()]);
-    for field in ["name", "description", "recipeYield", "steps"] {
+    for field in ["name", "description", "recipeYield", "recipeInstructions"] {
         assert!(kind.find_field(field).is_some(), "{field}");
     }
     assert!(kind.find_field("recipeYield").unwrap().required);
@@ -163,7 +163,7 @@ fn zero_and_negative_servings_or_amounts_are_refused() {
         Samples::from_toml(&one_line("1 ucum:km"), &units).err(),
         Some(RecipeProblem::UnitNotListed(_))
     ));
-    let zero_servings = one_line("1 ucum:g").replace("servings = 3", "servings = 0");
+    let zero_servings = one_line("1 ucum:g").replace("3 ucum:{serving}", "0 ucum:{serving}");
     assert_eq!(
         Samples::from_toml(&zero_servings, &units).err(),
         Some(RecipeProblem::ServingsNotPositive)

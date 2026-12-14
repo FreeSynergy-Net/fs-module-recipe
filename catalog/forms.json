@@ -7,12 +7,13 @@
       "items": "Recipe",
       "label": "name",
       "columns": [
-        "servings"
+        "recipeYield"
       ]
     },
     "fields": {
       "name": "text",
-      "servings": "number"
+      "description": "text",
+      "recipeYield": "text"
     }
   },
   {
@@ -22,10 +23,11 @@
     "map": {
       "item": "Recipe",
       "label": "name",
+      "summary": "description",
       "fields": [
-        "servings",
-        "ingredient",
-        "steps"
+        "recipeYield",
+        "recipeIngredient",
+        "recipeInstructions"
       ],
       "actions": [
         "recipe.scale"
@@ -33,9 +35,10 @@
     },
     "fields": {
       "name": "text",
-      "servings": "number",
-      "ingredient": "text",
-      "steps": "reference"
+      "description": "text",
+      "recipeYield": "text",
+      "recipeIngredient": "text",
+      "recipeInstructions": "reference"
     }
   }
 ]

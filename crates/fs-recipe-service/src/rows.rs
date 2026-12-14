@@ -4,8 +4,8 @@
 //! delivers the values as text, one `ingredient` value per line in the order of the recipe, and lists what it offers on the record.
 
 use fs_kernel_interfaces::module::{RecordView, Value};
-use fs_kernel_types::{BasicValue as _, Language, LanguageChain, Line, Measure, UnitRef};
-use fs_recipe_module::{Recipe, RecipeId, RecipeName, ScaledRecipe, Servings, StepsRef};
+use fs_kernel_types::{BasicValue as _, Language, LanguageChain, Line, Measure, Prose, UnitRef};
+use fs_recipe_module::{InstructionsRef, Recipe, RecipeId, RecipeName, ScaledRecipe};
 
 use crate::forms::COMMAND_SCALE;
 
@@ -34,51 +34,80 @@ fn symbol(unit: &UnitRef) -> String {
     code.trim_matches(|c| c == '{' || c == '}').to_owned()
 }
 
-fn amount(measure: &Measure, name: &Line, rounded: bool) -> String {
+/// An amount as people read it: the number and the unit, `~` in front when it was cut.
+fn measure_text(measure: &Measure, rounded: bool) -> String {
     format!(
-        "{}{} {} {}",
+        "{}{} {}",
         if rounded { "~" } else { "" },
         measure.value,
-        symbol(&measure.unit),
-        shown(name)
+        symbol(&measure.unit)
     )
+}
+
+fn ingredient(measure: &Measure, name: &Line, rounded: bool) -> Value {
+    value(
+        "recipeIngredient",
+        &format!("{} {}", measure_text(measure, rounded), shown(name)),
+    )
+}
+
+fn description(prose: &Prose) -> String {
+    prose
+        .show(&chain())
+        .value()
+        .map(|t| t.canonical())
+        .unwrap_or_default()
 }
 
 fn shell(
     id: &RecipeId,
     name: &RecipeName,
-    servings: Servings,
+    prose: &Prose,
+    recipe_yield: &Measure,
     mut values: Vec<Value>,
 ) -> RecordView {
     let mut view = RecordView::default();
     id.as_str().clone_into(&mut view.id);
     values.insert(0, value("name", &name.shown(&chain()).unwrap_or_default()));
-    values.insert(1, value("servings", &servings.count().to_string()));
+    values.insert(1, value("description", &description(prose)));
+    values.insert(2, value("recipeYield", &measure_text(recipe_yield, false)));
     view.values = values;
     view.may = vec![COMMAND_SCALE.to_owned()];
     view
 }
 
-/// The line of a recipe in the list: name and servings.
+fn instructions(reference: &InstructionsRef) -> Value {
+    value("recipeInstructions", reference.as_str())
+}
+
+/// The line of a recipe in the list: name, description and yield.
 #[must_use]
 pub(crate) fn row(recipe: &Recipe) -> RecordView {
-    shell(recipe.id(), recipe.name(), recipe.servings(), Vec::new())
+    shell(
+        recipe.id(),
+        recipe.name(),
+        recipe.description(),
+        recipe.recipe_yield().measure(),
+        Vec::new(),
+    )
 }
 
-fn steps(reference: &StepsRef) -> Value {
-    value("steps", reference.as_str())
-}
-
-/// The whole recipe as written: name, servings, one value per ingredient line, the steps reference.
+/// The whole recipe as written: name, description, yield, one value per ingredient line, the instructions reference.
 #[must_use]
 pub(crate) fn whole(recipe: &Recipe) -> RecordView {
     let mut values: Vec<Value> = recipe
         .lines()
         .iter()
-        .map(|l| value("ingredient", &amount(l.amount().measure(), l.name(), false)))
+        .map(|l| ingredient(l.amount().measure(), l.name(), false))
         .collect();
-    values.push(steps(recipe.steps()));
-    shell(recipe.id(), recipe.name(), recipe.servings(), values)
+    values.push(instructions(recipe.instructions()));
+    shell(
+        recipe.id(),
+        recipe.name(),
+        recipe.description(),
+        recipe.recipe_yield().measure(),
+        values,
+    )
 }
 
 /// The recipe scaled to other servings; a `~` in front of an amount says it was cut (it does not terminate or counts things).
@@ -87,8 +116,14 @@ pub(crate) fn scaled(recipe: &ScaledRecipe) -> RecordView {
     let mut values: Vec<Value> = recipe
         .lines()
         .iter()
-        .map(|l| value("ingredient", &amount(l.amount(), l.name(), l.rounded())))
+        .map(|l| ingredient(l.amount(), l.name(), l.rounded()))
         .collect();
-    values.push(steps(recipe.steps()));
-    shell(recipe.id(), recipe.name(), recipe.servings(), values)
+    values.push(instructions(recipe.instructions()));
+    shell(
+        recipe.id(),
+        recipe.name(),
+        recipe.description(),
+        &recipe.recipe_yield(),
+        values,
+    )
 }

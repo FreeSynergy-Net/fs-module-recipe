@@ -2,9 +2,10 @@
 # Source of truth; `fs-release pack-texts` packs it.
 recipe = Recipe
 recipe.name = Name
-recipe.servings = Servings
-recipe.ingredient = Ingredient
-recipe.steps = Steps
+recipe.description = Description
+recipe.recipe-yield = Yield
+recipe.recipe-ingredient = Ingredient
+recipe.recipe-instructions = Instructions
 recipe.cmd.list = List recipes
 recipe.cmd.get = Open recipe
 recipe.cmd.scale = Scale servings

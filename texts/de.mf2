@@ -2,9 +2,10 @@
 # Quelle der Wahrheit; `fs-release pack-texts` packt sie.
 recipe = Rezept
 recipe.name = Name
-recipe.servings = Portionen
-recipe.ingredient = Zutat
-recipe.steps = Zubereitung
+recipe.description = Beschreibung
+recipe.recipe-yield = Ertrag
+recipe.recipe-ingredient = Zutat
+recipe.recipe-instructions = Zubereitung
 recipe.cmd.list = Rezepte auflisten
 recipe.cmd.get = Rezept oeffnen
 recipe.cmd.scale = Portionen umrechnen

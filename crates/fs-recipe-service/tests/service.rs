@@ -40,15 +40,19 @@ async fn the_ten_sample_recipes_are_listed_and_one_opens_as_written() {
         let row = &list.rows[0];
         assert_eq!(row.0, PANCAKES);
         assert_eq!(field(row, "name"), "Pancakes");
-        assert_eq!(field(row, "servings"), "4");
+        assert_eq!(
+            field(row, "description"),
+            "Thin, soft pancakes from a simple batter."
+        );
+        assert_eq!(field(row, "recipeYield"), "4 serving");
         assert_eq!(row.1, ["recipe.scale"]);
 
         let open = page_with(s, RECORD, PANCAKES, "", 0).await.unwrap();
         let recipe = &open.rows[0];
-        assert_eq!(field(recipe, "servings"), "4");
-        assert_eq!(all(recipe, "ingredient")[0], "250 g Flour");
-        assert_eq!(all(recipe, "ingredient").len(), 5);
-        assert_eq!(field(recipe, "steps"), "steps-pancakes");
+        assert_eq!(field(recipe, "recipeYield"), "4 serving");
+        assert_eq!(all(recipe, "recipeIngredient")[0], "250 g Flour");
+        assert_eq!(all(recipe, "recipeIngredient").len(), 5);
+        assert_eq!(field(recipe, "recipeInstructions"), "instructions-pancakes");
     });
 }
 
@@ -64,9 +68,9 @@ async fn scaling_four_to_six_servings_answers_the_view_and_shows_exact_amounts()
 
         let view = page_with(s, RECORD, &said.record, "", 0).await.unwrap();
         let recipe = &view.rows[0];
-        assert_eq!(field(recipe, "servings"), "6");
+        assert_eq!(field(recipe, "recipeYield"), "6 serving");
         assert_eq!(
-            all(recipe, "ingredient"),
+            all(recipe, "recipeIngredient"),
             [
                 "375 g Flour",
                 "750 mL Milk",
@@ -77,7 +81,7 @@ async fn scaling_four_to_six_servings_answers_the_view_and_shows_exact_amounts()
         );
         // The recipe as written did not change.
         let written = page_with(s, RECORD, PANCAKES, "", 0).await.unwrap();
-        assert_eq!(field(&written.rows[0], "servings"), "4");
+        assert_eq!(field(&written.rows[0], "recipeYield"), "4 serving");
     });
 }
 
@@ -88,7 +92,7 @@ async fn an_amount_that_never_ends_is_cut_and_marked() {
             .await
             .unwrap();
         assert_eq!(
-            all(&view.rows[0], "ingredient")[0],
+            all(&view.rows[0], "recipeIngredient")[0],
             "~0.33 [cup_us] Pudding rice"
         );
     });
