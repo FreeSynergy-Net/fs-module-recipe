@@ -11,7 +11,7 @@ These are the open items for this repo.
 
 - [ ] Interfaces key `recipe` and its catalog entry (review N3; not this repo's change, a row in fs-kernel-interfaces / the catalog).
 - [ ] Program side (fs-recipes): drop its own `sample/recipes.toml` and point to the fixed source id `recipe.sample` (the module's `data/samples.toml`, CC0); bind the forms 1:1 on the schema.org names `name`, `description`, `recipeYield`, `recipeIngredient`, `recipeInstructions`.
-- [ ] MSRV: the job `.github/workflows/msrv.yml` must run green on 1.89 (octofhir-ucum declares no rust-version); not proven locally (no 1.89 toolchain on the machine).
+- [ ] MSRV: the own job `msrv.yml` (1.89, called the retired fs-release workflow and never ran) is removed 15.12.2026; the floor is now the shared data `data/msrv.toml` of fs-tool-release (1.95, same as `rust-version` here), checked by the msrv step of the tool gates. Prove it once green on the tool gate at the next tag (the UCUM crate octofhir-ucum declares no rust-version).
 - [ ] `recipeIngredient` is served per line as text (`250 g Flour`); the kind declares `recipeYield` and `recipeInstructions` only, the ingredient lines are parts of the recipe (an `IngredientLine` kind with name, product and quantity is the next step with TP-2).
 - [ ] `recipe.create` and `recipe.edit` (with the expected revision, as in fs-module-document): the first slice lists, opens and scales only.
 - [ ] Store over fs-objects (crate `fs-recipe-store`, a second implementation of the port `Recipes`, run by the conformance kit); the service runs on the memory store seeded with the samples until then.
