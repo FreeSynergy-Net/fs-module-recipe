@@ -20,7 +20,7 @@ conformance = []
 [dependencies]
 async-trait = "0.1"
 # `ucum`: the exact UCUM unit factors (octofhir-ucum behind `UcumTable`); no own unit list.
-fs-kernel-types = { version = "0.1.11", registry = "freesynergy", features = ["ucum"] }
+fs-kernel-types = { version = "0.1.13", registry = "freesynergy", features = ["ucum"] }
 serde = { version = "1", features = ["derive"] }
 # Import data (sample recipes, dimensions, the scaling rule) is TOML (CLAUDE.md section 8).
 toml = "0.8"
