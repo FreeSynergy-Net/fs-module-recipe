@@ -24,8 +24,9 @@ These are the open items for this repo.
 - [ ] Times (`duration`) and nutrition (USDA FoodData Central as a connection, cut standards survey); allergens stay out of the first version (EU list as data, cut D8).
 - [ ] Import and export: schema.org Recipe (`fs-format-schemaorg`) and Cooklang (`fs-format-cooklang` over the `cooklang` crate).
 - [ ] Settings profile for the scaling rule and the page size (both ship as data defaults now): the rule replaced by a profile, nothing picks its own.
-- [ ] Remove the DEV-ONLY `[patch]` block of Cargo.toml and take registry versions once fs-kernel-types 0.1.12 (the base kinds) and the 0.7.0 line are tagged.
+- [x] Remove the DEV-ONLY `[patch]` block of Cargo.toml and take registry versions once fs-kernel-types 0.1.12 (the base kinds) and the 0.7.0 line are tagged. (2026-12-15, branch unreviewed/tag-prep: no patch remains)
 - [ ] First CI run on the branch head (fmt, clippy, tests, the windows job).
+- [ ] FULL review and mutation tests of fs-recipe-module and fs-recipe-service before V1.
 
 Prepared with the help of an AI assistant (Claude).
 - [x] Drop the person DEV patch (fs-module-person 48b3f64e) in the workspace `Cargo.toml` at the person 0.7.0 tag (fs-person-service 0.7.0 served; tag from C2). (2026-12-15)
