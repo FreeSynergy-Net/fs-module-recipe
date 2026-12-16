@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="addon">
+  <id>net.freesynergy.modules.Recipe</id>
+  <extends>net.freesynergy.Starter</extends>
+  <name>Recipe</name>
+  <summary>FreeSynergy module recipe: the recipes of one person (list, open and exact scaling of the ingredient quantities) as a service</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-recipe</url>
+  <custom>
+    <value key="fs:provides">recipe@0.1.0</value>
+  </custom>
+  <releases>
+    <release version="0.0.1"/>
+  </releases>
+</component>

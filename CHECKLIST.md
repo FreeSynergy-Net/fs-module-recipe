@@ -25,6 +25,7 @@ These are the open items for this repo.
 - [ ] Import and export: schema.org Recipe (`fs-format-schemaorg`) and Cooklang (`fs-format-cooklang` over the `cooklang` crate).
 - [ ] Settings profile for the scaling rule and the page size (both ship as data defaults now): the rule replaced by a profile, nothing picks its own.
 - [x] Remove the DEV-ONLY `[patch]` block of Cargo.toml and take registry versions once fs-kernel-types 0.1.12 (the base kinds) and the 0.7.0 line are tagged. (2026-12-15, branch unreviewed/tag-prep: no patch remains)
+- [ ] Release caller (`.github/workflows/release.yml`, Windows build and smoke test), `metainfo.xml`, `catalog/settings.toml`: the module package (0.0.2 card; written 2026-12-16 on branch `unreviewed/release-caller`, tick when landed and the first release run is green)
 - [ ] First CI run on the branch head (fmt, clippy, tests, the windows job).
 - [ ] FULL review and mutation tests of fs-recipe-module and fs-recipe-service before V1.
 
