@@ -31,3 +31,23 @@ These are the open items for this repo.
 
 Prepared with the help of an AI assistant (Claude).
 - [x] Drop the person DEV patch (fs-module-person 48b3f64e) in the workspace `Cargo.toml` at the person 0.7.0 tag (fs-person-service 0.7.0 served; tag from C2). (2026-12-15)
+- [ ] 21.12. Allergens and dietary flags not in first proof · allergen, vegan, gluten-free and can-replace flags wait for the legal rules; the fourteen EU allergens are data with their legal reference
+- [ ] 21.12. First CI run on the branch head (format, clippy, tests, Windows job)
+- [ ] 21.12. Import and export of Cooklang (crate fs-format-cooklang over the cooklang crate)
+- [ ] 21.12. Import and export of schema.org Recipe (crate fs-format-schemaorg)
+- [ ] 21.12. Ingredient lines refer to a Product or ProductGroup of the resource module · The field exists; the samples use plain names; waits for TP-2.
+- [ ] 21.12. IngredientLine kind (name, product, quantity) as the next step · recipeIngredient is served per line as text today; the kind declares recipeYield and recipeInstructions only.
+- [ ] 21.12. MSRV check: the shared floor data/msrv.toml of fs-tool-release (1.95) replaces the own job msrv.yml, which is removed; prove it green on the tool gate at the next tag · The UCUM crate declares no rust-version. (started)
+- [ ] 21.12. Recipe kind also extends the ValueFlows Recipe kind (two parents, diamond rule); ingredient lines as RecipeFlow inputs
+- [ ] 21.12. Recipe module item TP-3 · Item TP-3 waits for the module MV-2 work
+- [ ] 21.12. Recipe needs check with alternatives · A person states needs (vegan, gluten free); the program says at once what does not fit and suggests alternatives by walking the tree
+- [ ] 21.12. Recipe quantity yield and create and edit · quantity yield, store over the object log, create and edit are open
+- [ ] 21.12. Recipe slice on creative work and table · Recipes are the first real proof of document and table: ingredients as table rows with measures, steps as document content; module, ten sample recipes and scaling servings as first slice
+- [ ] 21.12. Recipe waits for the CreativeWork base · The base is built in the movies cut, so the recipe package must wait or the base must move
+- [ ] 21.12. Scaled yield as a Measure in serving units · A Quantity needs its dimension, which only Dimension::admit holds; Recipe::scaled should hand a Quantity when the port carries the units.
+- [ ] 21.12. Seed the steps of the sample recipes as documents of the document module · The recipe page then shows the steps text.
+- [ ] 21.12. Settings profile for the scaling rule and page size · The rule is replaced by a profile so that nothing picks its own.
+- [ ] 21.12. Show a line's quantity in the unit the reader prefers · Preferred units come from the settings profile; conversion is exact with Quantity::convert.
+- [ ] 21.12. Times (duration) and nutrition from USDA FoodData Central as a connection · Waits for the standards survey cut.
+- [ ] 21.12. TP-3 rest: the ValueFlows Recipe side (RecipeProcess and RecipeFlow) and product references · Waits for TP-2 (resource module) and UN-1 (units).
+- [ ] 21.12. Unit symbols as text objects (UCUM code such as [tbs_us] is shown until then) and the reader's language chain from the connection
