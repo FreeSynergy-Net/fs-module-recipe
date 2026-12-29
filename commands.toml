@@ -27,8 +27,8 @@ words = [
 field = [
   { name = "name", basic = "text", required = true, label = "recipes.name" },
   { name = "description", basic = "text", label = "recipes.description" },
-  # the servings the amounts are written for: a quantity in C62, above zero (the rule is a card until the sheet has a record rule word)
-  { name = "recipeYield", basic = "quantity", required = true, label = "recipes.yield" },
+  # the servings the amounts are written for (the sheet has no basic word `quantity`: the quantity is the object fs-object-quantity, held as an OWNED part): a quantity in C62, above zero (the rule is a card until the sheet has a record rule word)
+  { name = "recipeYield", basic = "reference", target = "Quantity", owned = true, required = true, label = "recipes.yield" },
   # the steps are a document of the document module, held by reference
   { name = "recipeInstructions", basic = "reference", target = "Writing", label = "recipes.instructions" },
   # the ingredient lines in their order: OWNED parts, they go with the recipe
@@ -45,6 +45,6 @@ label = "recipes.ingredient"
 sets = []
 field = [
   { name = "name", basic = "text", required = true, label = "recipes.ingredient.name" },
-  { name = "amount", basic = "quantity", required = true, label = "recipes.ingredient.amount" },
+  { name = "amount", basic = "reference", target = "Quantity", owned = true, required = true, label = "recipes.ingredient.amount" },
   { name = "note", basic = "text", label = "recipes.ingredient.note" },
 ]
