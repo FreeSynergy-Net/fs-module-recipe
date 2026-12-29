@@ -37,6 +37,7 @@ field = [
 # An ingredient line: one owned part of ONE recipe, written with it (no write words of its own).
 [[kinds]]
 kind = "ingredient-line"
+ai_access = "no"
 sees = [{ "via" = "owner" }]
 object = "IngredientLine"
 names = "name"
