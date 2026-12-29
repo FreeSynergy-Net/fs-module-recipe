@@ -25,8 +25,7 @@ words = [
   { word = "delete", human_only = true, expect = "required", ask = "recipes.ask.delete" },
 ]
 field = [
-  { name = "name", basic = "text", required = true, label = "recipes.name" },
-  { name = "description", basic = "text", label = "recipes.description" },
+  # name and description come from CreativeWork (nothing is copied here)
   # the servings the amounts are written for (the sheet has no basic word `quantity`: the quantity is the object fs-object-quantity, held as an OWNED part): a quantity in C62, above zero (the rule is a card until the sheet has a record rule word)
   { name = "recipeYield", basic = "reference", target = "Quantity", owned = true, required = true, label = "recipes.yield" },
   # the steps are a document of the document module, held by reference

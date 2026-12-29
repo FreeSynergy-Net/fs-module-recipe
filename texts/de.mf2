@@ -1,8 +1,6 @@
 # Worte des Rezepte-Moduls (Unicode MessageFormat 2). Ein Eintrag je Beschriftung von commands.toml.
 # Quelle der Wahrheit; `fs-release pack-texts` packt sie.
 recipes.recipe = Rezept
-recipes.name = Name
-recipes.description = Beschreibung
 recipes.yield = Ergibt
 recipes.instructions = Zubereitung
 recipes.ingredients = Zutaten
