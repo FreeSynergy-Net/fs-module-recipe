@@ -1,15 +1,6 @@
 # fs-module-recipe
 
-The recipe module: a recipe is a kind of the ValueFlows Recipe, with ingredient lines that refer to products and with scaling through exact quantities. Other programs reuse it; this module holds the recipe data and its rules.
-
-## Status
-
-First slice R1: the kind `Recipe` (a `CreativeWork`), ingredient lines as exact quantities (UCUM units from the table of fs-kernel-types), exact scaling to other servings with one rounding rule that is data, the port `Recipes` with a memory store and its conformance kit, ten sample recipes as TOML data (source id `recipe.sample`), and the service `fs-recipe-service` (forms `rows@1.0.0` and `single-record@1.2.0` over the schema.org names `name`, `description`, `recipeYield` (a quantity of `{serving}`), `recipeIngredient`, `recipeInstructions` (by reference to a document); commands `recipe.list`, `recipe.get`, `recipe.scale`). Working version, only lightly tested, may change. Open items: CHECKLIST.md. Allergens, vegan and gluten-free are not part of the first version.
-
-| crate | what |
-|---|---|
-| `fs-recipe-module` | kind, values, scaling, port, memory store, samples (`data/`), conformance kit |
-| `fs-recipe-service` | `ModuleCore` adapter, forms, catalog, texts, composition root |
+The module `recipes`: the recipes of the program `fs-recipes`, as DATA. The sheet `commands.toml` declares the kind `recipe` (extends CreativeWork: name, description, the yield as a quantity, the steps as a reference to a document) and the kind `ingredient-line` (name, amount as a quantity, note) as ordered owned parts of a recipe; rights are owner only. `samples.toml` holds ten sample recipes (en, de, CC0). The object host serves the sheet; there is no code in this repo. Amounts are quantities with a UN/ECE Recommendation 20 unit code.
 
 ## Part of FreeSynergy
 
@@ -18,3 +9,5 @@ FreeSynergy is a family of programs that are free for everyone and keep your dat
 ## AI participation
 
 This repo was prepared with the help of an AI assistant (Claude, by Anthropic). Texts and plans written by it are marked as such, and a person reviews what is published.
+
+Dual licensed `MIT OR Apache-2.0`.

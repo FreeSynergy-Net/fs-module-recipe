@@ -1,0 +1,50 @@
+# Source of the Recipes module's catalog (`fs-blueprint commands`): the recipe kind as DATA on the object layer; no Rust, no old crate.
+# DRAFT, sheet only (29.12.2026, AI help: Claude Sonnet 5.5): modelled on the sheet of the Document module. The kind `recipe` extends CreativeWork (schema.org Recipe names);
+# the amounts are quantities (a decimal value + a UN/ECE Recommendation 20 unit code); the ingredient lines are ORDERED OWNED parts of their recipe.
+# DECLARES NO NATIVES: declared = handled by the host's record words (create, update, delete) plus the generic sets below. The scaling word comes with its native (CHECKLIST).
+module = "recipes"
+contract = "recipes"
+contract_version = "0.1.0"
+scope = "own-contract"
+form_source_level = 2
+provides = ["recipes"]
+commands = []
+host = ">= 0.4"
+# A recipe belongs to its owner alone until a `sees` key says more.
+rights = "owner-only"
+
+[[kinds]]
+kind = "recipe"
+ai_access = "no"
+object = "Recipe"
+names = "name"
+label = "recipes.recipe"
+extends = ["CreativeWork"]
+sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }]
+words = [
+  { word = "delete", human_only = true, expect = "required", ask = "recipes.ask.delete" },
+]
+field = [
+  { name = "name", basic = "text", required = true, label = "recipes.name" },
+  { name = "description", basic = "text", label = "recipes.description" },
+  # the servings the amounts are written for: a quantity in C62, above zero (the rule is a card until the sheet has a record rule word)
+  { name = "recipeYield", basic = "quantity", required = true, label = "recipes.yield" },
+  # the steps are a document of the document module, held by reference
+  { name = "recipeInstructions", basic = "reference", target = "Writing", label = "recipes.instructions" },
+  # the ingredient lines in their order: OWNED parts, they go with the recipe
+  { name = "recipeIngredient", basic = "reference", target = "IngredientLine", multiple = true, owned = true, label = "recipes.ingredients" },
+]
+
+# An ingredient line: one owned part of ONE recipe, written with it (no write words of its own).
+[[kinds]]
+kind = "ingredient-line"
+sees = [{ "via" = "owner" }]
+object = "IngredientLine"
+names = "name"
+label = "recipes.ingredient"
+sets = []
+field = [
+  { name = "name", basic = "text", required = true, label = "recipes.ingredient.name" },
+  { name = "amount", basic = "quantity", required = true, label = "recipes.ingredient.amount" },
+  { name = "note", basic = "text", label = "recipes.ingredient.note" },
+]

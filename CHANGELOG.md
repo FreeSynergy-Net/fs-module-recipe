@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## 0.1.0 - not released
+
+The module is now DATA: the sheet `commands.toml` (module `recipes`, kinds `recipe` and `ingredient-line`) and `samples.toml` (ten sample recipes with Recommendation 20 unit codes); no Rust. The new package `fs-module-recipes` replaces (Obsoletes) the old package `fs-module-recipe` 0.0.1. The crates `fs-recipe-module` and `fs-recipe-service` are deleted with their store, forms and scaling code: the exact scaling comes back as a native over the unit objects (CHECKLIST). Written with the help of Claude Sonnet 5.5 (Anthropic).
+
 ## 0.0.1 - 15.12.2026
 
 Working version, only lightly tested, may change.

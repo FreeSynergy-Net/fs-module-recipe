@@ -1,25 +1,34 @@
-# Release of the module `recipe` on a version tag (fs-release caller, pinned): ONE arch RPM `fs-module-recipe` (kind module).
+# Release caller of a sheet module (module data mode): no binaries, noarch package built from commands.toml.
+# Every tag vX.Y.Z creates a GitHub Pre-release whose notes are the section `## X.Y.Z` (or `## <name> X.Y.Z`) of CHANGELOG.md.
+# The run fails (before anything is created) unless tag = the first `<release version>` of metainfo.xml = the first CHANGELOG heading with a non-empty section.
+# Pin to a full commit SHA of a reviewed state of fs-release (NOT @main); the SHA must contain library mode (bundle 0.0.8 or later).
 name: release
 on:
-  push: { tags: ["v*"] }
+  push:
+    tags: ["v*"]
+
 permissions:
-  actions: read
-  contents: write
-  id-token: write
-  attestations: write
-  packages: write
+  contents: read
+
 jobs:
   release:
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@cd628b65b6795c103480b3f87779d9fc53755f20
+    # the called workflow can only have the rights its caller grants (docs/usage.md of fs-tool-release): actions: read for the check run of the tag,
+    # contents: write for the release, id-token + attestations for the build provenance, packages: write because GitHub checks it even when the container job is skipped
+    permissions:
+      actions: read
+      contents: write
+      id-token: write
+      attestations: write
+      packages: write
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@d31aa75d8cef5cf8a90b232835ea85e70825ac09
     with:
-      kind: module
-      # `name` is the HOST module name (RPM = fs-module-recipe), not the repo name; `binaries` is exactly the one service (the crate is publish = false: the package is built from the source tree, not from the registry).
-      name: recipe
-      binaries: fs-recipe-service
-      cargo-package: fs-recipe-service
-      # Windows is always on (CLAUDE.md section 4): the smoke test starts the binary there.
+      kind: module                   # a sheet module: root commands.toml + metainfo.xml, no Cargo, no binaries (module data mode)
+      # binaries stays EMPTY
       macos: false
       windows-targets: "x86_64"
+      name: recipes                  # a sheet module's name is its host name (release title "<name> <tag>")
+      # working-directory: "."
+      # dry-run: false
     secrets:
       GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
       GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}

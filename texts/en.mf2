@@ -1,19 +1,13 @@
-# Words of the recipe module (Unicode MessageFormat 2). One entry per label of catalog/commands.json.
+# Words of the recipes module (Unicode MessageFormat 2). One entry per label of commands.toml.
 # Source of truth; `fs-release pack-texts` packs it.
-recipe = Recipe
-recipe.name = Name
-recipe.description = Description
-recipe.recipe-yield = Yield
-recipe.recipe-ingredient = Ingredient
-recipe.recipe-instructions = Instructions
-recipe.cmd.list = List recipes
-recipe.cmd.get = Open recipe
-recipe.cmd.scale = Scale servings
-recipe.param.id = Recipe
-recipe.param.cursor = Next page
-recipe.param.limit = How many
-recipe.param.servings = Servings
-recipe.hint.id = The id of the recipe
-recipe.hint.cursor = The cursor the page before gave
-recipe.hint.limit = At most this many recipes on the page
-recipe.hint.servings = For how many people; a whole number above zero
+recipes.recipe = Recipe
+recipes.name = Name
+recipes.description = Description
+recipes.yield = Yield
+recipes.instructions = Instructions
+recipes.ingredients = Ingredients
+recipes.ingredient = Ingredient
+recipes.ingredient.name = Name
+recipes.ingredient.amount = Amount
+recipes.ingredient.note = Note
+recipes.ask.delete = Delete this recipe? It goes to the trash.

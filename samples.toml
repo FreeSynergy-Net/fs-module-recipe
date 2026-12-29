@@ -1,0 +1,128 @@
+# The fixed source id of this set: the programs point to it, they ship no copy of their own.
+source = "recipe.sample"
+
+# Sample recipes (import data, TOML). English with German variants; every amount is a quantity with a UN/ECE Recommendation 20 unit code (a serving is C62, a counted thing H87).
+# The steps of a recipe are documents of the document module, held by reference (`recipeInstructions`); the step texts of the old set are in the history of this repo until the document samples carry them (CHECKLIST).
+# Licence of the samples: written for FreeSynergy, CC0 1.0 (public domain dedication).
+
+[[recipes]]
+id = "recipe-pancakes"
+name = { en = "Pancakes", de = "Pfannkuchen" }
+description = { en = "Thin, soft pancakes from a simple batter.", de = "Duenne, weiche Pfannkuchen aus einem einfachen Teig." }
+recipeYield = "4 C62"
+recipeIngredient = [
+  { name = { en = "Flour", de = "Mehl" }, amount = "250 GRM" },
+  { name = { en = "Milk", de = "Milch" }, amount = "500 MLT" },
+  { name = { en = "Egg", de = "Ei" }, amount = "2 H87" },
+  { name = { en = "Sugar", de = "Zucker" }, amount = "1 G24" },
+  { name = { en = "Salt", de = "Salz" }, amount = "0.25 G25" },
+]
+
+[[recipes]]
+id = "recipe-tomato-soup"
+name = { en = "Tomato soup", de = "Tomatensuppe" }
+description = { en = "A smooth soup from fresh tomatoes.", de = "Eine cremige Suppe aus frischen Tomaten." }
+recipeYield = "4 C62"
+recipeIngredient = [
+  { name = { en = "Tomatoes", de = "Tomaten" }, amount = "800 GRM" },
+  { name = { en = "Onion", de = "Zwiebel" }, amount = "1 H87" },
+  { name = { en = "Vegetable stock", de = "Gemuesebruehe" }, amount = "500 MLT" },
+  { name = { en = "Olive oil", de = "Olivenoel" }, amount = "2 G24" },
+  { name = { en = "Salt", de = "Salz" }, amount = "1 G25" },
+]
+
+[[recipes]]
+id = "recipe-bread"
+name = { en = "Simple bread", de = "Einfaches Brot" }
+description = { en = "A plain yeast bread with a crisp crust.", de = "Ein schlichtes Hefebrot mit knuspriger Kruste." }
+recipeYield = "8 C62"
+recipeIngredient = [
+  { name = { en = "Wheat flour", de = "Weizenmehl" }, amount = "500 GRM" },
+  { name = { en = "Water", de = "Wasser" }, amount = "350 MLT" },
+  { name = { en = "Dry yeast", de = "Trockenhefe" }, amount = "1 G25" },
+  { name = { en = "Salt", de = "Salz" }, amount = "2 G25" },
+]
+
+[[recipes]]
+id = "recipe-aglio-olio"
+name = { en = "Spaghetti aglio e olio", de = "Spaghetti mit Knoblauch und Oel" }
+description = { en = "Spaghetti with garlic, chilli and olive oil.", de = "Spaghetti mit Knoblauch, Chili und Olivenoel." }
+recipeYield = "2 C62"
+recipeIngredient = [
+  { name = { en = "Spaghetti", de = "Spaghetti" }, amount = "200 GRM" },
+  { name = { en = "Garlic", de = "Knoblauch" }, amount = "3 H87" },
+  { name = { en = "Olive oil", de = "Olivenoel" }, amount = "4 G24" },
+  { name = { en = "Chilli flakes", de = "Chiliflocken" }, amount = "0.5 G25" },
+]
+
+[[recipes]]
+id = "recipe-omelette"
+name = { en = "Cheese omelette", de = "Kaeseomelett" }
+description = { en = "A quick omelette with melted cheese.", de = "Ein schnelles Omelett mit geschmolzenem Kaese." }
+recipeYield = "1 C62"
+recipeIngredient = [
+  { name = { en = "Egg", de = "Ei" }, amount = "3 H87" },
+  { name = { en = "Grated cheese", de = "Geriebener Kaese" }, amount = "40 GRM" },
+  { name = { en = "Butter", de = "Butter" }, amount = "10 GRM" },
+]
+
+[[recipes]]
+id = "recipe-guacamole"
+name = { en = "Guacamole", de = "Guacamole" }
+description = { en = "A fresh avocado dip with lime.", de = "Ein frischer Avocado-Dip mit Limette." }
+recipeYield = "4 C62"
+recipeIngredient = [
+  { name = { en = "Avocado", de = "Avocado" }, amount = "3 H87" },
+  { name = { en = "Lime juice", de = "Limettensaft" }, amount = "2 G24" },
+  { name = { en = "Tomato", de = "Tomate" }, amount = "1 H87" },
+  { name = { en = "Salt", de = "Salz" }, amount = "0.5 G25" },
+]
+
+[[recipes]]
+id = "recipe-rice-pudding"
+name = { en = "Rice pudding", de = "Milchreis" }
+description = { en = "Creamy rice cooked slowly in milk.", de = "Cremiger Reis, langsam in Milch gekocht." }
+recipeYield = "6 C62"
+recipeIngredient = [
+  { name = { en = "Pudding rice", de = "Milchreis" }, amount = "1 G21" },
+  { name = { en = "Milk", de = "Milch" }, amount = "1 LTR" },
+  { name = { en = "Sugar", de = "Zucker" }, amount = "3 G24" },
+]
+
+[[recipes]]
+id = "recipe-vinaigrette"
+name = { en = "Vinaigrette", de = "Vinaigrette" }
+description = { en = "A sharp salad dressing that keeps for a week.", de = "Ein saures Salatdressing, das eine Woche haelt." }
+recipeYield = "4 C62"
+recipeIngredient = [
+  { name = { en = "Olive oil", de = "Olivenoel" }, amount = "6 G24" },
+  { name = { en = "Vinegar", de = "Essig" }, amount = "2 G24" },
+  { name = { en = "Mustard", de = "Senf" }, amount = "1 G25" },
+  { name = { en = "Salt", de = "Salz" }, amount = "0.25 G25" },
+]
+
+[[recipes]]
+id = "recipe-oat-cookies"
+name = { en = "Oat cookies", de = "Haferkekse" }
+description = { en = "Crunchy cookies with rolled oats.", de = "Knusprige Kekse mit Haferflocken." }
+recipeYield = "12 C62"
+recipeIngredient = [
+  { name = { en = "Rolled oats", de = "Haferflocken" }, amount = "200 GRM" },
+  { name = { en = "Flour", de = "Mehl" }, amount = "100 GRM" },
+  { name = { en = "Butter", de = "Butter" }, amount = "150 GRM" },
+  { name = { en = "Sugar", de = "Zucker" }, amount = "100 GRM" },
+  { name = { en = "Egg", de = "Ei" }, amount = "1 H87" },
+]
+
+[[recipes]]
+id = "recipe-lentil-soup"
+name = { en = "Lentil soup", de = "Linsensuppe" }
+description = { en = "A filling soup of red lentils and carrots.", de = "Eine sattmachende Suppe aus roten Linsen und Moehren." }
+recipeYield = "6 C62"
+recipeIngredient = [
+  { name = { en = "Red lentils", de = "Rote Linsen" }, amount = "300 GRM" },
+  { name = { en = "Carrot", de = "Moehre" }, amount = "2 H87" },
+  { name = { en = "Water", de = "Wasser" }, amount = "1.5 LTR" },
+  { name = { en = "Salt", de = "Salz" }, amount = "1.5 G25" },
+]
+
